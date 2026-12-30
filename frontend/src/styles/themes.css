@@ -1,0 +1,91 @@
+/* Semantic color tokens. One accent per theme, dark canvas by default. */
+:root,
+[data-theme='tokyo-night'] {
+  color-scheme: dark;
+  --bg-base: #1a1b26;
+  --bg-surface: #24283b;
+  --fg-primary: #c0caf5;
+  --fg-muted: #565f89;
+  --border-subtle: #3b4261;
+  --accent: #7aa2f7;
+}
+
+[data-theme='catppuccin'] {
+  color-scheme: dark;
+  --bg-base: #1e1e2e;
+  --bg-surface: #313244;
+  --fg-primary: #cdd6f4;
+  --fg-muted: #6c7086;
+  --border-subtle: #45475a;
+  --accent: #cba6f7;
+}
+
+[data-theme='vantablack'] {
+  color-scheme: dark;
+  --bg-base: #000000;
+  --bg-surface: #0a0a0a;
+  --fg-primary: #e5e5e5;
+  --fg-muted: #737373;
+  --border-subtle: #262626;
+  --accent: #e5e5e5;
+}
+
+[data-theme='white'] {
+  color-scheme: light;
+  --bg-base: #ffffff;
+  --bg-surface: #f4f4f4;
+  --fg-primary: #000000;
+  --fg-muted: #555555;
+  --border-subtle: #d4d4d4;
+  --accent: #000000;
+}
+
+[data-theme='solitude'] {
+  color-scheme: dark;
+  --bg-base: #1c2026;
+  --bg-surface: #242a32;
+  --fg-primary: #c5cdd8;
+  --fg-muted: #6e7b8c;
+  --border-subtle: #38424f;
+  --accent: #8aa9c9;
+}
+
+[data-theme='retro-82'] {
+  color-scheme: dark;
+  --bg-base: #0a1224;
+  --bg-surface: #101b33;
+  --fg-primary: #e8d9b5;
+  --fg-muted: #7c6f52;
+  --border-subtle: #26365c;
+  --accent: #ffb000;
+}
+
+[data-theme='hackerman'] {
+  color-scheme: dark;
+  --bg-base: #06110a;
+  --bg-surface: #0b1a10;
+  --fg-primary: #b6ffb0;
+  --fg-muted: #4d7a52;
+  --border-subtle: #1d3a24;
+  --accent: #33ff66;
+}
+
+[data-theme='lumon'] {
+  color-scheme: dark;
+  --bg-base: #0f1620;
+  --bg-surface: #172231;
+  --fg-primary: #d7e1ec;
+  --fg-muted: #6f8299;
+  --border-subtle: #2a3a4f;
+  --accent: #4fa3e0;
+}
+
+[data-theme='ethereal'] {
+  color-scheme: dark;
+  --bg-base: #0e1022;
+  --bg-surface: #171a36;
+  --fg-primary: #d6d8f5;
+  --fg-muted: #6d6f9e;
+  --border-subtle: #2a2d57;
+  --accent: #b39dff;
+}

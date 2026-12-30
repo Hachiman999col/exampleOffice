@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+@import './themes.css';
+
+@theme inline {
+  --font-mono: 'JetBrainsMono Nerd Font', 'CaskaydiaMono Nerd Font', 'JetBrains Mono', ui-monospace,
+    'DejaVu Sans Mono', monospace;
+  --font-sans: var(--font-mono);
+
+  --color-base: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-fg: var(--fg-primary);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--border-subtle);
+  --color-accent: var(--accent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--fg-primary);
+    font-family: var(--font-mono);
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  em,
+  i,
+  cite {
+    font-style: normal;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    letter-spacing: 0;
+  }
+
+  select option {
+    background-color: var(--bg-surface);
+    color: var(--fg-primary);
+  }
+
+  app-router > *,
+  router-outlet > * {
+    display: block;
+  }
+
+  router-outlet {
+    display: block;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--bg-base);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background-color: var(--bg-base);
+    padding: 0.4rem 0.6rem;
+    color: var(--fg-primary);
+  }
+
+  .field-input::placeholder {
+    color: var(--fg-muted);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .field-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background-color: var(--bg-surface);
+    padding: 0.35rem 0.75rem;
+    color: var(--fg-primary);
+    cursor: pointer;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-accent {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--bg-base);
+    font-weight: 700;
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--accent);
+  }
+
+}
+
+/* Fade in each routed page without remounting its parent layout. */
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-enter {
+    animation: route-enter 180ms ease-out;
+  }
+}
+
+/* Scrollbars follow the active theme.
+   Outside @layer so these rules win over browser and Tailwind defaults. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+  border: 1px solid var(--bg-base);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* Leaflet maps, controls and texts follow the active theme.
+   Outside @layer so these rules win over Leaflet's own unlayered CSS. */
+.leaflet-map .leaflet-container {
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.leaflet-map .leaflet-control-attribution {
+  background-color: var(--bg-surface);
+  color: var(--fg-muted);
+}
+
+.leaflet-map .leaflet-control-attribution a {
+  color: var(--accent);
+}
+
+.leaflet-map .leaflet-bar a {
+  border-color: var(--border-subtle);
+  border-radius: 0;
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+}
+
+.leaflet-map .leaflet-bar a:hover {
+  background-color: var(--bg-base);
+  color: var(--accent);
+}
+
+.leaflet-map .leaflet-tooltip {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  box-shadow: none;
+}
+
+.leaflet-map .leaflet-tooltip-top::before {
+  border-top-color: var(--border-subtle);
+}
+
+.colombia-map .leaflet-container {
+  background-color: var(--bg-base);
+}
+
+.colombia-map .colombia-department {
+  fill: var(--bg-surface);
+  fill-opacity: 1;
+  stroke: var(--border-subtle);
+  stroke-width: 0.75;
+  transition: fill 0.15s, fill-opacity 0.15s, stroke 0.15s;
+}
+
+.colombia-map .colombia-department:hover {
+  fill: var(--accent);
+  fill-opacity: 0.35;
+  stroke: var(--accent);
+}
+
+.colombia-map .colombia-department:focus-visible {
+  outline: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.colombia-map .colombia-department.is-selected {
+  fill: var(--accent);
+  fill-opacity: 0.8;
+  stroke: var(--bg-base);
+  stroke-width: 1.25;
+}
+
+.colombia-map .colombia-department.is-selected:hover {
+  fill-opacity: 1;
+  stroke: var(--bg-base);
+}

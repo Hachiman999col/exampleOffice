@@ -1,0 +1,26 @@
+{
+  "name": "backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "create-admin": "node --env-file-if-exists=.env src/cli/create-admin.js",
+    "db:up": "podman compose up -d db",
+    "db:down": "podman compose down",
+    "db:logs": "podman compose logs -f db",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.10",
+    "@fastify/multipart": "^10.1.10",
+    "fastify": "^5.12.10",
+    "fastify-plugin": "^6.0.1",
+    "node-cron": "^4.6.2",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1"
+  }
+}
